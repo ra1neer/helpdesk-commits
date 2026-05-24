@@ -1,1 +1,1 @@
-int slaHours = categoryId == 1 ? 4 : 24; ticket.SlaDeadline = DateTime.UtcNow.AddHours(slaHours);
+int slaHours = categoryId == 1 ? 4 : 24; try { var slaFromService = await GetSlaFromExternalApi(categoryId); if (slaFromService > 0) slaHours = slaFromService; } catch { Log.Warning("External SLA service unavailable, using default {SlaHours}", slaHours); } ticket.SlaDeadline = DateTime.UtcNow.AddHours(slaHours);
